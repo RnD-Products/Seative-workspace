@@ -205,7 +205,7 @@ function DoneToggle({ task, editable, move }: { task: Task; editable: boolean; m
 }
 
 const PRIORITY_CHIP: Record<Task['priority'], string> = {
-  low: 'bg-success-soft text-success', medium: 'bg-deadline-soft text-deadline', high: 'bg-[rgb(242_140_90/0.14)] text-[#f0a274]', urgent: 'bg-destructive-soft text-destructive',
+  low: 'bg-success-soft text-success', medium: 'bg-deadline-soft text-deadline', high: 'bg-[rgb(242_140_90/0.14)] text-[#c2611f] dark:text-[#f0a274]', urgent: 'bg-destructive-soft text-destructive',
 };
 function PriorityChip({ priority }: { priority: Task['priority'] }) {
   return (
