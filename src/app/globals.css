@@ -63,8 +63,8 @@
   --shell: #0d100f;
   --background: #0d100f;
   --foreground: #eef2ef;
-  --card: rgb(24 28 26 / 0.78);
-  --raised: rgb(36 41 38 / 0.8);
+  --card: rgb(20 24 22 / 0.5);
+  --raised: rgb(36 41 38 / 0.6);
   --muted: rgb(255 255 255 / 0.06);
   --muted-foreground: rgb(238 242 239 / 0.56);
   --border: rgb(255 255 255 / 0.08);
@@ -76,7 +76,7 @@
   --primary-soft: rgb(228 245 122 / 0.14);
   --accent: #dff36a;
   --accent-foreground: #121413;
-  --sage: #22332c;
+  --sage: rgb(70 140 112 / 0.42);
   --sage-foreground: #e6f0eb;
   --deadline: #e9c063;
   --deadline-soft: rgb(233 192 99 / 0.13);
@@ -98,9 +98,9 @@
   --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 24px 60px -24px rgb(0 0 0 / 0.85);
   --chart-grid: rgb(255 255 255 / 0.06);
   --chart-axis: rgb(238 242 239 / 0.42);
-  --glow-a: rgb(90 140 120 / 0.22);
-  --glow-b: rgb(100 110 160 / 0.18);
-  --glow-c: rgb(200 230 110 / 0.10);
+  --glow-a: rgb(70 180 145 / 0.55);
+  --glow-b: rgb(125 110 240 / 0.45);
+  --glow-c: rgb(215 245 100 / 0.28);
   --edge: rgb(255 255 255 / 0.05);
   --card-sheen: none;
   --glass-blur: 24px;
@@ -207,6 +207,18 @@
       radial-gradient(900px 600px at 0% 0%, var(--glow-a), transparent 65%),
       radial-gradient(800px 600px at 100% 10%, var(--glow-c), transparent 65%),
       radial-gradient(900px 700px at 80% 100%, var(--glow-b), transparent 65%),
+      var(--background);
+    background-attachment: fixed;
+  }
+  /* Dark: colour pools, an iridescent sweep and fine glass stripes, so the black has depth. */
+  .dark .ambient {
+    background:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 84px),
+      linear-gradient(118deg, transparent 26%, rgb(110 210 180 / 0.20) 40%, rgb(170 160 255 / 0.20) 50%, rgb(225 245 120 / 0.14) 60%, transparent 74%),
+      radial-gradient(800px 560px at 2% -6%, var(--glow-a), transparent 65%),
+      radial-gradient(700px 520px at 98% 4%, var(--glow-c), transparent 65%),
+      radial-gradient(900px 700px at 86% 104%, var(--glow-b), transparent 65%),
+      radial-gradient(700px 520px at 40% 55%, rgb(60 150 130 / 0.22), transparent 65%),
       var(--background);
     background-attachment: fixed;
   }
