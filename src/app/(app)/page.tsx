@@ -59,7 +59,7 @@ export default async function OverviewPage() {
       <>
         <PageHeader title={greeting} description={today} actions={<Button asChild><Link href="/deals/new"><Plus /> New deal</Link></Button>} />
         <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <StatCard icon={FolderKanban} label="Open deals" value={open.length} />
+          <StatCard featured icon={FolderKanban} label="Open deals" value={open.length} />
           <StatCard icon={Inbox} label="Waiting for a PM" value={myProjects.filter((p) => p.status === 'incoming').length} tone="amber" />
           <StatCard icon={BadgeDollarSign} label="Signed this month" value={money(sum(thisMonth, (r) => Number(r.contract_amount ?? 0)))} hint={`${thisMonth.length} ${thisMonth.length === 1 ? 'deal' : 'deals'}`} />
           <StatCard icon={AlarmClock} label="Still to collect" value={money(sum(deals, outstanding))} tone="amber" />
@@ -109,7 +109,7 @@ export default async function OverviewPage() {
         <PageHeader title={greeting} description={today} actions={<Button asChild variant="outline"><Link href="/my-work">Open My Work</Link></Button>} />
         <WeekStrip tasks={mine} projectNames={projectNames} title="Your week" />
         <div className="stagger mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <StatCard icon={ListTodo} label="Open tasks" value={open.length} />
+          <StatCard featured icon={ListTodo} label="Open tasks" value={open.length} />
           <StatCard icon={AlarmClock} label="Due in the next 7 days" value={dueSoon.length} tone="amber" />
           <StatCard icon={TriangleAlert} label="Overdue" value={overdue.length} tone="red" />
           <StatCard icon={CircleCheckBig} label="Completed in the last 14 days" value={doneRecently.length} />
@@ -190,7 +190,7 @@ export default async function OverviewPage() {
       <WeekStrip tasks={scopedTasks} projectNames={projectNames} title={isCeo ? 'This week across the company' : 'This week on your projects'} />
       <div className="stagger mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard icon={FolderKanban} label={isCeo ? 'Active projects' : 'Your active projects'} value={live.length} hint={needsAttention.length ? `${needsAttention.length} need attention` : 'All on track'} />
-        <StatCard icon={Percent} label="Task completion" value={`${scopedTasks.length ? Math.round((done / scopedTasks.length) * 100) : 0}%`} hint={`${done} of ${scopedTasks.length} tasks done`} />
+        <StatCard featured icon={Percent} label="Task completion" value={`${scopedTasks.length ? Math.round((done / scopedTasks.length) * 100) : 0}%`} hint={`${done} of ${scopedTasks.length} tasks done`} />
         <StatCard icon={ListTodo} label="Open tasks" value={openTasks.length} hint={unassigned ? `${unassigned} unassigned` : 'All assigned'} />
         <StatCard icon={TriangleAlert} label="Overdue tasks" value={overdue.length} tone="red" />
       </div>

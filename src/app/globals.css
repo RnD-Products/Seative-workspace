@@ -4,101 +4,103 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Seative Workspace — "glass" (modern control-room dashboards)
- * Floating frosted panels over a softly lit backdrop, very round corners, pill controls,
- * light-weight big numbers and ONE accent (lime) used sparingly for the main action and
- * "live/today" states. Status colours stay muted and only carry meaning.
+ * Seative Workspace — "warm glass" (Credit Karma-style colour)
+ * Pale stone background lit by a big blurred warm-to-cool light (amber/orange into teal-blue),
+ * white rounded cards, black pill buttons and black round arrow buttons. One hero tile per row
+ * carries the gradient. Dark mode: the same light, glowing on near-black.
  */
 :root {
-  --shell: #e7eaea;
-  --background: #eef0f0;
-  --foreground: #141616;
-  --card: rgb(255 255 255 / 0.62);
-  --raised: rgb(255 255 255 / 0.82);
-  --muted: rgb(20 22 22 / 0.05);
-  --muted-foreground: #687070;
-  --border: rgb(20 22 22 / 0.08);
-  --border-strong: rgb(20 22 22 / 0.14);
-  --input: rgb(20 22 22 / 0.12);
-  --primary: #141616;
-  --primary-hover: #2a2d2d;
+  --shell: #e8eaec;
+  --background: #eceef0;
+  --foreground: #111214;
+  --card: rgb(255 255 255 / 0.82);
+  --raised: rgb(255 255 255 / 0.95);
+  --muted: rgb(17 18 20 / 0.05);
+  --muted-foreground: #6c7076;
+  --border: rgb(17 18 20 / 0.07);
+  --border-strong: rgb(17 18 20 / 0.13);
+  --input: rgb(17 18 20 / 0.12);
+  --primary: #111214;
+  --primary-hover: #2a2c30;
   --primary-foreground: #ffffff;
-  --primary-soft: rgb(20 22 22 / 0.06);
-  --accent: #141616;
-  --accent-foreground: #ffffff;
-  --deadline: #a8730c;
-  --deadline-soft: rgb(240 177 63 / 0.16);
-  --destructive: #c8483d;
-  --destructive-soft: rgb(220 80 70 / 0.11);
-  --success: #2f8a55;
-  --success-soft: rgb(60 170 100 / 0.13);
-  --warning: #a8730c;
-  --warning-soft: rgb(240 177 63 / 0.16);
-  --info: #3f6fd8;
-  --info-soft: rgb(63 111 216 / 0.11);
-  --ai: #3f6fd8;
-  --ai-soft: rgb(63 111 216 / 0.11);
-  --ink: #e7eaea;
-  --ink-2: #dfe3e3;
-  --ink-foreground: #5f6767;
-  --ink-strong: #141616;
-  --ring: #3f6fd8;
-  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 20px 50px -24px rgb(30 40 40 / 0.35);
-  --chart-grid: rgb(20 22 22 / 0.07);
-  --chart-axis: #7b8383;
-  --glow-a: rgb(255 255 255 / 0.9);
-  --glow-b: rgb(200 215 210 / 0.7);
-  --edge: rgb(255 255 255 / 0.85);
+  --primary-soft: rgb(255 140 60 / 0.14);
+  --accent: #ff8a3d;
+  --accent-foreground: #111214;
+  --deadline: #b8660b;
+  --deadline-soft: rgb(255 160 60 / 0.16);
+  --destructive: #d2453b;
+  --destructive-soft: rgb(220 70 60 / 0.10);
+  --success: #2c8a5a;
+  --success-soft: rgb(50 160 100 / 0.12);
+  --warning: #b8660b;
+  --warning-soft: rgb(255 160 60 / 0.16);
+  --info: #2f6f95;
+  --info-soft: rgb(60 130 170 / 0.12);
+  --ai: #2f6f95;
+  --ai-soft: rgb(60 130 170 / 0.12);
+  --ink: #e8eaec;
+  --ink-2: #dfe2e5;
+  --ink-foreground: #5f646b;
+  --ink-strong: #111214;
+  --ring: #ff8a3d;
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 24px 50px -28px rgb(40 30 20 / 0.35);
+  --chart-grid: rgb(17 18 20 / 0.07);
+  --chart-axis: #7d8188;
+  --glow-a: rgb(255 150 60 / 0.55);
+  --glow-b: rgb(80 140 175 / 0.45);
+  --glow-c: rgb(255 205 120 / 0.55);
+  --edge: rgb(255 255 255 / 0.9);
   --card-sheen: none;
-  --glass-blur: 22px;
+  --glass-blur: 24px;
   --popover: #ffffff;
-  --popover-foreground: #141616;
+  --popover-foreground: #111214;
 }
 
 .dark {
-  --shell: #0b0c0c;
-  --background: #0e0f0f;
-  --foreground: #f1f2ef;
-  --card: rgb(32 34 34 / 0.55);
-  --raised: rgb(48 50 50 / 0.6);
+  --shell: #09090a;
+  --background: #0b0b0c;
+  --foreground: #f3f3f2;
+  --card: rgb(28 28 30 / 0.62);
+  --raised: rgb(44 44 46 / 0.7);
   --muted: rgb(255 255 255 / 0.06);
-  --muted-foreground: rgb(241 242 239 / 0.55);
-  --border: rgb(255 255 255 / 0.07);
-  --border-strong: rgb(255 255 255 / 0.13);
-  --input: rgb(255 255 255 / 0.1);
-  --primary: #e4f26b;
-  --primary-hover: #eef78f;
-  --primary-foreground: #121400;
-  --primary-soft: rgb(228 242 107 / 0.12);
-  --accent: #e4f26b;
-  --accent-foreground: #121400;
-  --deadline: #e6c25c;
-  --deadline-soft: rgb(230 194 92 / 0.12);
-  --destructive: #ef7d72;
-  --destructive-soft: rgb(239 125 114 / 0.12);
-  --success: #8fd19e;
-  --success-soft: rgb(143 209 158 / 0.11);
-  --warning: #e6c25c;
-  --warning-soft: rgb(230 194 92 / 0.12);
-  --info: #9cc0ff;
-  --info-soft: rgb(156 192 255 / 0.11);
-  --ai: #9cc0ff;
-  --ai-soft: rgb(156 192 255 / 0.11);
-  --ink: #0b0c0c;
-  --ink-2: #141515;
-  --ink-foreground: rgb(241 242 239 / 0.55);
-  --ink-strong: #f1f2ef;
-  --ring: #e4f26b;
+  --muted-foreground: rgb(243 243 242 / 0.56);
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.15);
+  --input: rgb(255 255 255 / 0.11);
+  --primary: #f3f3f2;
+  --primary-hover: #ffffff;
+  --primary-foreground: #0b0b0c;
+  --primary-soft: rgb(255 140 60 / 0.16);
+  --accent: #ff9a4d;
+  --accent-foreground: #0b0b0c;
+  --deadline: #f2b45c;
+  --deadline-soft: rgb(242 180 92 / 0.13);
+  --destructive: #f07a6e;
+  --destructive-soft: rgb(240 122 110 / 0.13);
+  --success: #82cfa0;
+  --success-soft: rgb(130 207 160 / 0.12);
+  --warning: #f2b45c;
+  --warning-soft: rgb(242 180 92 / 0.13);
+  --info: #8cc3e0;
+  --info-soft: rgb(140 195 224 / 0.12);
+  --ai: #8cc3e0;
+  --ai-soft: rgb(140 195 224 / 0.12);
+  --ink: #09090a;
+  --ink-2: #141415;
+  --ink-foreground: rgb(243 243 242 / 0.56);
+  --ink-strong: #f3f3f2;
+  --ring: #ff9a4d;
   --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.85);
   --chart-grid: rgb(255 255 255 / 0.06);
-  --chart-axis: rgb(241 242 239 / 0.42);
-  --glow-a: rgb(150 170 150 / 0.20);
-  --glow-b: rgb(90 110 120 / 0.28);
+  --chart-axis: rgb(243 243 242 / 0.42);
+  --glow-a: rgb(255 130 50 / 0.30);
+  --glow-b: rgb(60 120 160 / 0.30);
+  --glow-c: rgb(255 190 100 / 0.18);
   --edge: rgb(255 255 255 / 0.06);
   --card-sheen: none;
   --glass-blur: 26px;
-  --popover: #1d1f1f;
-  --popover-foreground: #f1f2ef;
+  --popover: #1c1c1e;
+  --popover-foreground: #f3f3f2;
   color-scheme: dark;
 }
 
@@ -192,10 +194,19 @@
   /* Backdrop: soft light pools on a near-black (or pale stone) field, with a fine grain. */
   .ambient {
     background:
-      radial-gradient(1100px 600px at 12% -10%, var(--glow-a), transparent 60%),
-      radial-gradient(900px 700px at 100% 110%, var(--glow-b), transparent 60%),
+      radial-gradient(520px 420px at 58% 4%, var(--glow-c), transparent 70%),
+      radial-gradient(700px 560px at 46% 18%, var(--glow-a), transparent 65%),
+      radial-gradient(760px 620px at 72% 46%, var(--glow-b), transparent 65%),
       var(--background);
     background-attachment: fixed;
+  }
+  /* Hero tile: the warm-to-cool light, frosted. */
+  .featured-card {
+    background:
+      radial-gradient(120% 90% at 85% 0%, rgb(255 190 110 / 0.95), transparent 60%),
+      radial-gradient(110% 100% at 10% 100%, rgb(70 130 165 / 0.95), transparent 65%),
+      linear-gradient(135deg, #e0773a, #4d7f9c) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 20px 50px -24px rgb(200 100 40 / 0.55) !important;
   }
   .grid-bg {
     background-image:
@@ -220,7 +231,7 @@
   .glow-primary:hover { background-color: var(--primary-hover); }
   .glow-ring:hover { border-color: var(--border-strong); background-color: var(--raised); }
   .text-gradient { color: var(--foreground); }
-  .bar-glow { background-color: var(--foreground); }
+  .bar-glow { background: linear-gradient(90deg, #4d7f9c, #ff8a3d); }
   .label-mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; color: var(--muted-foreground); }
   /* Children rise in one after another on first paint. */
   .stagger > * { animation: var(--animate-rise-in); }

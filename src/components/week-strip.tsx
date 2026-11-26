@@ -49,7 +49,7 @@ export function WeekStrip({ tasks, projectNames, title }: {
           const off = isOffDay(d);
           return (
             <div key={d.toISOString()}
-              className={cn('flex items-start gap-3 border-b px-3 py-2 md:block md:min-h-36 md:border-b-0 md:border-r md:p-3 last:border-r-0', !due.length && !isToday && 'hidden md:block', off && 'bg-[repeating-linear-gradient(135deg,transparent_0_6px,var(--border)_6px_7px)]', isToday && 'bg-primary-soft shadow-[inset_0_2px_0_var(--primary)]')}>
+              className={cn('flex items-start gap-3 border-b px-3 py-2 md:block md:min-h-36 md:border-b-0 md:border-r md:p-3 last:border-r-0', !due.length && !isToday && 'hidden md:block', off && 'bg-[repeating-linear-gradient(135deg,transparent_0_6px,var(--border)_6px_7px)]', isToday && 'bg-primary-soft shadow-[inset_0_2px_0_var(--accent)]')}>
               <div className="flex w-14 shrink-0 items-baseline justify-between md:w-auto">
                 <span className={cn('text-xs font-medium', isToday ? 'text-ink-strong' : 'text-muted-foreground')}>{isToday ? 'Today' : format(d, 'EEE')}</span>
                 {off && <span className="text-[11px] text-muted-foreground">Off</span>}
