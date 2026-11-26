@@ -12,7 +12,7 @@ export function SplitNumber({ value }: { value: number | string }) {
   const str = String(value);
   const m = /^(.*?)([.,]\d+|%|h)$/.exec(str) ?? /^(\d+)(%)$/.exec(str);
   if (!m || !m[1]) return <>{str}</>;
-  return <>{m[1]}<span className="text-[0.6em] font-normal opacity-55">{m[2]}</span></>;
+  return <>{m[1]}<span className="text-[0.62em] opacity-60">{m[2]}</span></>;
 }
 
 export function StatCard({ label, value, hint, tone, icon: Icon, featured }: {
@@ -22,14 +22,14 @@ export function StatCard({ label, value, hint, tone, icon: Icon, featured }: {
 }) {
   const alert = Number(value) > 0 && tone;
   return (
-    <Card className={cn('glow-ring relative overflow-hidden px-5 py-4 transition-colors duration-300', featured && 'featured-card border-white/20 text-white')}>
+    <Card className={cn('glow-ring relative overflow-hidden px-5 py-4 transition-colors duration-300', featured && 'featured-card border-transparent')}>
       <div className="flex items-center gap-2">
-        {Icon && <span className={cn('grid size-7 place-items-center rounded-full border', featured ? 'border-white/35 text-white' : 'border-border-strong text-muted-foreground', !featured && alert === 'red' && 'text-destructive', !featured && alert === 'amber' && 'text-deadline')}><Icon className="size-3.5" /></span>}
-        <p className={cn('text-[13px]', featured ? 'text-white/85' : 'text-muted-foreground')}>{label}</p>
-        <span aria-hidden className={cn('ml-auto grid size-7 place-items-center rounded-full', featured ? 'bg-white text-black' : 'bg-foreground text-background')}><ArrowUpRight className="size-3.5" /></span>
+        {Icon && <span className={cn('grid size-7 place-items-center rounded-full border', featured ? 'border-sage-foreground/20 bg-white/60 text-sage-foreground dark:bg-white/5' : 'border-border-strong text-muted-foreground', !featured && alert === 'red' && 'text-destructive', !featured && alert === 'amber' && 'text-deadline')}><Icon className="size-3.5" /></span>}
+        <p className={cn('text-[13px]', featured ? 'text-sage-foreground/80' : 'text-muted-foreground')}>{label}</p>
+        <span aria-hidden className={cn('ml-auto grid size-7 place-items-center rounded-full', 'bg-accent text-accent-foreground')}><ArrowUpRight className="size-3.5" /></span>
       </div>
-      <p className={cn('mt-5 text-[36px] font-semibold leading-none tracking-[-0.04em] tabular', featured ? 'text-white' : alert === 'red' ? 'text-destructive' : alert === 'amber' ? 'text-deadline' : 'text-foreground')}><SplitNumber value={value} /></p>
-      {hint && <p className={cn('mt-1.5 text-[12px]', featured ? 'text-white/75' : 'text-muted-foreground')}>{hint}</p>}
+      <p className={cn('mt-5 text-[38px] font-normal leading-none tracking-[-0.04em] tabular', featured ? 'text-sage-foreground' : alert === 'red' ? 'text-destructive' : alert === 'amber' ? 'text-deadline' : 'text-foreground')}><SplitNumber value={value} /></p>
+      {hint && <p className={cn('mt-1.5 text-[12px]', featured ? 'text-sage-foreground/70' : 'text-muted-foreground')}>{hint}</p>}
     </Card>
   );
 }
