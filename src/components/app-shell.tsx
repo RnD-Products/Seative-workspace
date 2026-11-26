@@ -131,11 +131,11 @@ export function AppShell({ user, orgName, projects, canCreate, timer, unread, in
         <span aria-hidden className="grid size-9 place-items-center rounded-full bg-foreground text-[14px] font-bold text-background">S</span>
         <span className="hidden whitespace-nowrap text-[14px] font-medium tracking-[-0.01em] text-ink-strong 2xl:inline">{APP_NAME}</span>
       </Link>
-      <nav aria-label="Main" className="flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border bg-foreground/[0.03] p-1 [scrollbar-width:none]">
+      <nav aria-label="Main" className="flex min-w-0 items-center gap-1 overflow-x-auto p-1 [scrollbar-width:none]">
         {nav.map(({ href, label, badge, tone }) => (
           <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined}
-            className={cn('relative flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] text-ink-foreground transition-colors hover:text-ink-strong',
-              isActive(href) && 'bg-raised text-ink-strong shadow-[inset_0_1px_0_var(--edge),0_1px_2px_rgb(0_0_0/0.2)]')}>
+            className={cn('relative flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] text-ink-foreground transition-colors hover:text-ink-strong',
+              isActive(href) && 'bg-primary text-primary-foreground hover:text-primary-foreground')}>
             {label}
             {badge ? <span className={cn('grid min-w-[18px] place-items-center rounded-full px-1 text-[10.5px] font-semibold leading-[18px]', tone === 'red' ? 'bg-destructive-soft text-destructive' : tone === 'primary' ? 'bg-primary-soft text-ink-strong' : 'bg-deadline-soft text-deadline')}>{badge}</span> : null}
           </Link>

@@ -170,7 +170,7 @@ export default async function OverviewPage() {
         const incoming = projects.filter((p) => p.status === 'incoming' && (isCeo || !p.manager_id || p.manager_id === profile.id));
         if (!incoming.length) return null;
         return (
-          <Link href="/incoming" className="mb-4 flex items-center gap-3 rounded-lg border border-deadline/30 bg-deadline-soft px-4 py-3 text-[13px] transition-colors hover:border-deadline/50">
+          <Link href="/incoming" className="glass mb-3 flex items-center gap-3 rounded-full border px-5 py-3 text-[13px] transition-colors hover:border-border-strong">
             <Inbox className="size-4 text-deadline" aria-hidden />
             <span className="flex-1"><span className="font-semibold text-deadline">{incoming.length} incoming {incoming.length === 1 ? 'project' : 'projects'}</span> from Sales {isCeo ? 'need a project manager or a team.' : 'are waiting to be picked up.'}</span>
             <span className="font-medium text-deadline">Review →</span>
@@ -178,7 +178,7 @@ export default async function OverviewPage() {
         );
       })()}
       {openBlockerRows.length > 0 && (
-        <Link href="/blockers" className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-destructive/25 bg-destructive-soft px-4 py-3 text-[13px] transition-colors hover:border-destructive/45">
+        <Link href="/blockers" className="glass mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-full border px-5 py-3 text-[13px] transition-colors hover:border-border-strong">
           <span className="flex items-center gap-2 font-semibold text-destructive"><OctagonAlert className="size-4" aria-hidden />{openBlockerRows.length} open {openBlockerRows.length === 1 ? 'blocker' : 'blockers'}</span>
           {(['client', 'internal', 'third_party'] as const).map((sd) => {
             const n = openBlockerRows.filter((b) => b.side === sd).length;

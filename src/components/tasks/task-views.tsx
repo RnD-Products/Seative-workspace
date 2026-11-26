@@ -133,7 +133,7 @@ function Board({ tasks, move, canEdit, projectMap, peopleMap, showProject, quick
             onDragOver={(e) => { if (dragId) { e.preventDefault(); setOver(col); } }}
             onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(null); }}
             onDrop={() => { if (dragId) move(dragId, col); setDragId(null); setOver(null); }}
-            className={cn('min-h-48 rounded-[14px] border bg-card/60 p-2 transition-colors', over === col && 'border-ai/50 bg-ai-soft')}
+            className={cn('min-h-48 rounded-[20px] border bg-raised p-2 transition-colors', over === col && 'border-ai/50 bg-ai-soft')}
           >
             <h3 className="flex items-center gap-2 px-2 pb-2.5 pt-1.5 text-[14px] font-semibold">
               <StatusIcon status={col} />{TASK_STATUS_LABEL[col]}
@@ -149,7 +149,7 @@ function Board({ tasks, move, canEdit, projectMap, peopleMap, showProject, quick
                     draggable={editable}
                     onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; setDragId(t.id); }}
                     onDragEnd={() => { setDragId(null); setOver(null); }}
-                    className={cn('lift rounded-[12px] border bg-raised p-3 hover:border-border-strong', editable && 'cursor-grab active:cursor-grabbing', dragId === t.id && 'opacity-40')}
+                    className={cn('lift rounded-[16px] border bg-card p-3 shadow-[0_1px_2px_rgb(0_0_0/0.04)] hover:border-border-strong', editable && 'cursor-grab active:cursor-grabbing', dragId === t.id && 'opacity-40')}
                   >
                     <div className="flex flex-wrap items-center gap-1.5">
                       <PriorityChip priority={t.priority} />

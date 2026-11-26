@@ -10,50 +10,50 @@
  * carries the gradient. Dark mode: the same light, glowing on near-black.
  */
 :root {
-  --shell: #e8eaec;
-  --background: #eceef0;
-  --foreground: #111214;
-  --card: rgb(255 255 255 / 0.82);
-  --raised: rgb(255 255 255 / 0.95);
-  --muted: rgb(17 18 20 / 0.05);
-  --muted-foreground: #6c7076;
-  --border: rgb(17 18 20 / 0.07);
-  --border-strong: rgb(17 18 20 / 0.13);
-  --input: rgb(17 18 20 / 0.12);
-  --primary: #111214;
-  --primary-hover: #2a2c30;
+  --shell: #eceeef;
+  --background: #eceeef;
+  --foreground: #0d0d0e;
+  --card: #ffffff;
+  --raised: #f5f6f7;
+  --muted: #f0f1f2;
+  --muted-foreground: #74787d;
+  --border: #e6e7e9;
+  --border-strong: #d6d8db;
+  --input: #dcdee1;
+  --primary: #0d0d0e;
+  --primary-hover: #26272a;
   --primary-foreground: #ffffff;
-  --primary-soft: rgb(255 140 60 / 0.14);
-  --accent: #ff8a3d;
-  --accent-foreground: #111214;
-  --deadline: #b8660b;
-  --deadline-soft: rgb(255 160 60 / 0.16);
-  --destructive: #d2453b;
-  --destructive-soft: rgb(220 70 60 / 0.10);
-  --success: #2c8a5a;
-  --success-soft: rgb(50 160 100 / 0.12);
-  --warning: #b8660b;
-  --warning-soft: rgb(255 160 60 / 0.16);
-  --info: #2f6f95;
-  --info-soft: rgb(60 130 170 / 0.12);
-  --ai: #2f6f95;
-  --ai-soft: rgb(60 130 170 / 0.12);
-  --ink: #e8eaec;
-  --ink-2: #dfe2e5;
-  --ink-foreground: #5f646b;
-  --ink-strong: #111214;
-  --ring: #ff8a3d;
-  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 24px 50px -28px rgb(40 30 20 / 0.35);
-  --chart-grid: rgb(17 18 20 / 0.07);
-  --chart-axis: #7d8188;
-  --glow-a: rgb(255 150 60 / 0.55);
-  --glow-b: rgb(80 140 175 / 0.45);
-  --glow-c: rgb(255 205 120 / 0.55);
-  --edge: rgb(255 255 255 / 0.9);
+  --primary-soft: #f0f1f2;
+  --accent: #f08a3c;
+  --accent-foreground: #0d0d0e;
+  --deadline: #c2650f;
+  --deadline-soft: #fdf0e3;
+  --destructive: #d23f35;
+  --destructive-soft: #fdecea;
+  --success: #23885a;
+  --success-soft: #e7f5ee;
+  --warning: #c2650f;
+  --warning-soft: #fdf0e3;
+  --info: #2b6a86;
+  --info-soft: #e6f0f5;
+  --ai: #2b6a86;
+  --ai-soft: #e6f0f5;
+  --ink: #eceeef;
+  --ink-2: #e4e6e8;
+  --ink-foreground: #6b6f75;
+  --ink-strong: #0d0d0e;
+  --ring: #0d0d0e;
+  --shadow-lift: 0 12px 34px -18px rgb(20 25 30 / 0.22);
+  --chart-grid: #ececee;
+  --chart-axis: #8a8e94;
+  --glow-a: rgb(246 150 70 / 0.95);
+  --glow-b: rgb(46 108 135 / 0.85);
+  --glow-c: rgb(255 214 140 / 0.9);
+  --edge: rgb(255 255 255 / 1);
   --card-sheen: none;
-  --glass-blur: 24px;
+  --glass-blur: 0px;
   --popover: #ffffff;
-  --popover-foreground: #111214;
+  --popover-foreground: #0d0d0e;
 }
 
 .dark {
@@ -194,18 +194,20 @@
   /* Backdrop: soft light pools on a near-black (or pale stone) field, with a fine grain. */
   .ambient {
     background:
-      radial-gradient(520px 420px at 58% 4%, var(--glow-c), transparent 70%),
-      radial-gradient(700px 560px at 46% 18%, var(--glow-a), transparent 65%),
-      radial-gradient(760px 620px at 72% 46%, var(--glow-b), transparent 65%),
+      radial-gradient(260px 220px at 47% 10%, var(--glow-c), transparent 70%),
+      radial-gradient(360px 420px at 42% 34%, var(--glow-a), transparent 70%),
+      radial-gradient(380px 420px at 58% 24%, var(--glow-b), transparent 72%),
       var(--background);
     background-attachment: fixed;
   }
+  :root:not(.dark) .glass { box-shadow: 0 1px 2px rgb(20 25 30 / 0.04), 0 14px 34px -20px rgb(20 25 30 / 0.22); }
   /* Hero tile: the warm-to-cool light, frosted. */
   .featured-card {
     background:
-      radial-gradient(120% 90% at 85% 0%, rgb(255 190 110 / 0.95), transparent 60%),
-      radial-gradient(110% 100% at 10% 100%, rgb(70 130 165 / 0.95), transparent 65%),
-      linear-gradient(135deg, #e0773a, #4d7f9c) !important;
+      radial-gradient(90% 70% at 92% 6%, rgb(255 255 255 / 0.85), transparent 55%),
+      radial-gradient(80% 90% at 82% 70%, rgb(245 140 60 / 0.95), transparent 70%),
+      radial-gradient(90% 110% at 8% 60%, rgb(40 100 130 / 0.95), transparent 70%),
+      linear-gradient(120deg, #2f6f8a, #c9a27a 55%, #f0954a) !important;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 20px 50px -24px rgb(200 100 40 / 0.55) !important;
   }
   .grid-bg {
